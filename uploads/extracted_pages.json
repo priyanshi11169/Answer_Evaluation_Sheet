@@ -1,0 +1,26 @@
+[
+    {
+        "page_number": 1,
+        "extracted_text": "{\n    \"page_number\": 1,\n    \"extracted_text\": \"Why 4 Chamber in Heart\\n\\n1)- Warm blooded creatures such as human requires high level of oxygen for better respiration and more energy to maintain body temperature. 38\\n\\n2)- Since oxygenated blood doesn't mix with deoxygenated blood, every cell in the body receives the richest possible supply of oxygen — helping us think, move, digest, and function better.\\n\\nAtrium Ventricle\\nUpper chamber of heart Lower chamber of heart\\nReceive blood from veins Pump blood into art\\nLow pressure High pressure\\nWalls are thin Walls are thick, mus\",\n    \"unclear_regions\": [\n        \"art\",\n        \"mus\"\n    ],\n    \"crossed_out_text\": []\n}"
+    },
+    {
+        "page_number": 2,
+        "extracted_text": "Double circulation - Blood flow twice through the heart before completing a full circuit.\nSingle circulation - Blood passes only once through the heart in complete cycle.\n\nAnimal group | Heart Chambers | Circulation Type | Body Temperature Regulation\n--- | --- | --- | ---\nBirds (Aves) Mammals | 4 | Complete double Circulation | Warm blooded\nAmphibians Reptiles | 3 | Partial double Circulation | Cold blooded\nFishes (Pisces) | 2 | Single circulation | Cold blooded\n\n39"
+    },
+    {
+        "page_number": 3,
+        "extracted_text": "**Blood**\nBlood is a red coloured body fluid (connective tissue) that circulates throughout the body, carrying essential substance to cell and removing waste product\n\nTransport - Water, Oxygen etc.\n\nmthbody to\nPlatetelets:\nPathogens -\nagent - s\nof parasite\nhost\nhose"
+    },
+    {
+        "page_number": 4,
+        "extracted_text": "Blood Component\nPlasma : Fluid medium, transports food, carbon dioxide and nitrogenous waste (pale yellow colour).\nRBCs (Red blood cells) : Contain haemoglobin and transport oxygen, Haemoglobin - a protein that binds with oxygen (Oxygen) transports oxygen & carbon dioxide.\nIt also gives red colour to blood.\nWBCs (White blood cells) : Provides immunity, Fight infections, Produce antibody to kill pathogens, (WBC - Leukocyte)\nPlatelets : Stops bleeding by clotting blood. 33\nPathogens - A pathogen is an biological agent - such as a virus, bacteria, fungus parasite - that causes disease on its host."
+    },
+    {
+        "page_number": 5,
+        "extracted_text": "2- Respiration 19\nThe process of breaking down of food to release energy in form of ATP is called respiration (ATP -> Energy molecule)\n\nBreathing\n- Physical process.\n- Process of inhaling and exhaling the air.\n- No energy released instead energy is required.\n- Happens in lungs.\n\nRespiration\n1- Chemical process\n2- Process of breaking down of food to produce energy.\n3- Energy is released in the form of ATP\n4- Happens in cells\n\nul, Breathing is necessary for respiration)"
+    },
+    {
+        "page_number": 6,
+        "extracted_text": "g *\n8- What is photosynthesis? Identify the organelle and the organs where it occurs,\nexplain the process using the balanced eation , and state the source of oxygen ole-\nreleased during this process\nm- The process by which green plant make their own food from carbon dioxide and\nwater by using sunlight energy in the presence of chlorophyll is called photosynthesi\nj) - organelle - chloroplast\ni) - organ - Leaf\nThe equation is :-\n6 CO2 + 12H2O --(sunlight, chlorophyll)--> C6H12O6 + 6H2O + 6O2\nThe source of oxygen released is the spli-\ntling of water molecules into Hydrogen and oxygen.\nWater Taken up at the root from soil.\nNitrogen, phosphorus, mag. medium and i-\nare also taken.\nNitrogen is taken in form of nitrates and mit-\nnitrites."
+    }
+]

@@ -1,0 +1,52 @@
+[
+    {
+        "question_number": "1",
+        "student_answer": "",
+        "marks_awarded": 0,
+        "max_marks": 5,
+        "reason": "No student answer was provided.",
+        "confidence": "Low",
+        "confidence_reason": "No student answer was found in the uploaded answer sheet.",
+        "review_status": "Needs Human Review"
+    },
+    {
+        "question_number": "2",
+        "student_answer": "g *\n8- What is photosynthesis? Identify the organelle and the organs where it occurs,\nexplain the process using the balanced eation , and state the source of oxygen ole-\nreleased during this process\nm- The process by which green plant make their own food from carbon dioxide and\nwater by using sunlight energy in the presence of chlorophyll is called photosynthesi\nj) - organelle - chloroplast\ni) - organ - Leaf\nThe equation is :-\n6 CO2 + 12H2O --(sunlight, chlorophyll)--> C6H12O6 + 6H2O + 6O2\nThe source of oxygen released is the spli-\ntling of water molecules into Hydrogen and oxygen.\nWater Taken up at the root from soil.\nNitrogen, phosphorus, mag. medium and i-\nare also taken.\nNitrogen is taken in form of nitrates and mit-\nnitrites.",
+        "marks_awarded": 5,
+        "max_marks": 5,
+        "reason": "The student correctly defines photosynthesis, identifies the organelle (chloroplast) and organ (leaf), provides a balanced chemical equation (6CO2 + 12H2O → C6H12O6 + 6H2O + 6O2) which is an accepted representation, and correctly states the source of released oxygen is the splitting of water molecules. All key points from the reference answer are covered.",
+        "confidence": "High",
+        "confidence_reason": "The answer is clear, complete, and matches the reference answer in all essential aspects.",
+        "review_status": "Automatically Evaluated"
+    },
+    {
+        "question_number": "3",
+        "student_answer": "2- Respiration 19\nThe process of breaking down of food to release energy in form of ATP is called respiration (ATP -> Energy molecule)\n\nBreathing\n- Physical process.\n- Process of inhaling and exhaling the air.\n- No energy released instead energy is required.\n- Happens in lungs.\n\nRespiration\n1- Chemical process\n2- Process of breaking down of food to produce energy.\n3- Energy is released in the form of ATP\n4- Happens in cells\n\nul, Breathing is necessary for respiration)",
+        "marks_awarded": 3,
+        "max_marks": 5,
+        "reason": "The student correctly defines respiration as a chemical process that breaks down food to release ATP and distinguishes it from breathing. However, the balanced chemical equation for aerobic respiration (C6H12O6 + 6O2 → 6CO2 + 6H2O + ATP) is missing, which is a key component of the reference answer.",
+        "confidence": "High",
+        "confidence_reason": "The provided answer is legible and the omission of the equation is clear.",
+        "review_status": "Automatically Evaluated"
+    },
+    {
+        "question_number": "4",
+        "student_answer": "**Blood**\nBlood is a red coloured body fluid (connective tissue) that circulates throughout the body, carrying essential substance to cell and removing waste product\n\nTransport - Water, Oxygen etc.\n\nmthbody to\nPlatetelets:\nPathogens -\nagent - s\nof parasite\nhost\nhose\n\nBlood Component\nPlasma : Fluid medium, transports food, carbon dioxide and nitrogenous waste (pale yellow colour).\nRBCs (Red blood cells) : Contain haemoglobin and transport oxygen, Haemoglobin - a protein that binds with oxygen (Oxygen) transports oxygen & carbon dioxide.\nIt also gives red colour to blood.\nWBCs (White blood cells) : Provides immunity, Fight infections, Produce antibody to kill pathogens, (WBC - Leukocyte)\nPlatelets : Stops bleeding by clotting blood. 33\nPathogens - A pathogen is an biological agent - such as a virus, bacteria, fungus parasite - that causes disease on its host.",
+        "marks_awarded": 5,
+        "max_marks": 5,
+        "reason": "The student accurately describes blood as a connective tissue, lists all four main components (plasma, RBCs, WBCs, platelets) with their correct functions, and includes additional correct information about pathogens. This fully satisfies the reference answer.",
+        "confidence": "High",
+        "confidence_reason": "The answer is comprehensive, well-structured, and matches the reference answer completely.",
+        "review_status": "Automatically Evaluated"
+    },
+    {
+        "question_number": "5",
+        "student_answer": "Why 4 Chamber in Heart\n\n1)- Warm blooded creatures such as human requires high level of oxygen for better respiration and more energy to maintain body temperature. 38\n\n2)- Since oxygenated blood doesn't mix with deoxygenated blood, every cell in the body receives the richest possible supply of oxygen — helping us think, move, digest, and function better.\n\nAtrium Ventricle\nUpper chamber of heart Lower chamber of heart\nReceive blood from veins Pump blood into art\nLow pressure High pressure\nWalls are thin Walls are thick, mus\n\nDouble circulation - Blood flow twice through the heart before completing a full circuit.\nSingle circulation - Blood passes only once through the heart in complete cycle.\n\nAnimal group | Heart Chambers | Circulation Type | Body Temperature Regulation\n--- | --- | --- | ---\nBirds (Aves) Mammals | 4 | Complete double Circulation | Warm blooded\nAmphibians Reptiles | 3 | Partial double Circulation | Cold blooded\nFishes (Pisces) | 2 | Single circulation | Cold blooded\n\n39",
+        "marks_awarded": 4,
+        "max_marks": 5,
+        "reason": "The student correctly explains the advantage of a four-chambered heart (prevents mixing of oxygenated and deoxygenated blood, supports warm-bloodedness), describes atrium vs ventricle differences, and explains double vs single circulation with a comparative table. However, the answer does not explicitly name the four chambers (right/left atrium, right/left ventricle) or describe the specific blood flow pathway (right side to lungs, left side to body) as detailed in the reference answer.",
+        "confidence": "High",
+        "confidence_reason": "The answer is clear and detailed, but the missing specific chamber names and blood flow pathway are noticeable omissions.",
+        "review_status": "Automatically Evaluated"
+    }
+]

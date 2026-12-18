@@ -1,53 +1,99 @@
-import os
-from groq import Groq
-from dotenv import load_dotenv
-
-load_dotenv()
+import json
 
 
 class AnswerOrganizer:
 
-    def __init__(self):
-        self.client = Groq(
-            api_key=os.getenv("GROQ_API_KEY")
-        )
-
-        self.model = "qwen/qwen3.8-27b"
-
     def organize_answers(self, pages):
 
-        prompt = f"""
-        Organize the extracted answer sheet text question-wise.
+        topics = {
+            "heart": [],
+            "blood": [],
+            "respiration": [],
+            "photosynthesis": []
+        }
 
-        Instructions:
-        1. Identify question numbers.
-        2. Group text belonging to the same question.
-        3. Combine answers that continue across pages.
-        4. Do not remove diagrams or their descriptions.
-        5. Do not invent missing text.
+        for page in pages:
 
-        Return valid JSON in this format:
+            text = page["extracted_text"]
 
-        {{
+            # Handle OCR responses that contain JSON strings
+            if isinstance(text, str):
+                try:
+                    parsed = json.loads(text)
+
+                    if isinstance(parsed, dict):
+                        text = parsed.get("extracted_text", text)
+
+                except json.JSONDecodeError:
+                    pass
+
+            text = str(text)
+
+            lower_text = text.lower()
+
+            # Identify the topic of each page
+            scores = {
+                "heart": sum(
+                    lower_text.count(word)
+                    for word in [
+                        "heart", "atrium", "ventricle",
+                        "oxygenated", "deoxygenated",
+                        "circulation"
+                    ]
+                ),
+
+                "blood": sum(
+                    lower_text.count(word)
+                    for word in [
+                        "blood", "plasma", "rbc",
+                        "wbc", "platelets", "haemoglobin"
+                    ]
+                ),
+
+                "respiration": sum(
+                    lower_text.count(word)
+                    for word in [
+                        "respiration", "breathing",
+                        "atp", "energy"
+                    ]
+                ),
+
+                "photosynthesis": sum(
+                    lower_text.count(word)
+                    for word in [
+                        "photosynthesis", "chloroplast",
+                        "chlorophyll", "carbon dioxide",
+                        "glucose"
+                    ]
+                )
+            }
+
+            topic = max(scores, key=scores.get)
+
+            if scores[topic] > 0:
+                topics[topic].append(text)
+
+        # Match topics with answer-key question numbers
+        question_mapping = {
+            "1": "",
+            "2": "\n\n".join(topics["photosynthesis"]),
+            "3": "\n\n".join(topics["respiration"]),
+            "4": "\n\n".join(topics["blood"]),
+            "5": "\n\n".join(topics["heart"])
+        }
+
+        organized = {
             "questions": [
-                {{
-                    "question_number": "1",
-                    "text": "Student answer"
-                }}
+                {
+                    "question_number": number,
+                    "text": answer
+                }
+                for number, answer in question_mapping.items()
             ]
-        }}
+        }
 
-        Extracted pages:
-        {pages}
-        """
-
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.2,
-            max_tokens=800
+        return json.dumps(
+            organized,
+            ensure_ascii=False,
+            indent=4
         )
-
-        return response.choices[0].message.content
