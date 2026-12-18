@@ -1,4 +1,4 @@
-import fitz
+import pymupdf
 import os
 
 
@@ -6,14 +6,14 @@ def convert_pdf_to_images(pdf_path, output_dir):
 
     os.makedirs(output_dir, exist_ok=True)
 
-    document = fitz.open(pdf_path)
+    document = pymupdf.open(pdf_path)
 
     pages = []
 
     for page_number, page in enumerate(document):
 
         pix = page.get_pixmap(
-            matrix=fitz.Matrix(2, 2),
+            matrix=pymupdf.Matrix(2, 2),
             alpha=False
         )
 
