@@ -3,6 +3,7 @@
 An AI-powered Python application that automates the evaluation of handwritten student answer sheets using Vision AI and Large Language Models (LLMs).
 
 The system extracts handwritten answers from PDF files, organizes them question-wise, compares them with a reference answer key, and generates marks, explanations, and confidence levels.
+
 In 9th Point That's How Actual Application Output will Look.
 
 ## 1. Key Features
