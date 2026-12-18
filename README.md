@@ -1,224 +1,188 @@
 # AI-Based Answer Sheet Evaluation System
 
-An AI-powered system that automates the evaluation of handwritten student answer sheets using handwriting recognition, Large Language Models (LLMs), and semantic answer comparison.
+An AI-powered Python application that automates the evaluation of handwritten student answer sheets using Vision AI and Large Language Models (LLMs).
 
-The system extracts handwritten responses from PDF answer sheets, organizes them question-wise, evaluates them against reference answers, and generates marks with confidence levels and explanations.
+The system extracts handwritten answers from PDF files, organizes them question-wise, compares them with a reference answer key, and generates marks, explanations, and confidence levels.
+In 9th Point That's How Actual Application Output will Look.
 
-## Overview
+## 1. Key Features
 
-Manual evaluation of handwritten answer sheets is time-consuming and requires significant effort.
+- Converts PDF answer sheets into images.
+- Extracts handwritten text using Vision AI.
+- Organizes extracted answers question-wise.
+- Evaluates answers using semantic comparison with reference answers.
+- Automatically assigns marks based on correctness and completeness.
+- Generates evaluation explanations and confidence levels.
+- Flags blank and low-confidence answers for human review.
+- Saves intermediate and final results in JSON format.
+- Supports resuming handwriting extraction without reprocessing successfully completed pages.
 
-This project aims to automate the evaluation process through an AI-powered pipeline that understands the meaning of student responses rather than relying only on exact keyword matching.
+## 2. Technologies Used
 
-## Features
+| Technology        | Purpose                   |
+| ----------------- | ------------------------- |
+| Python            | Core application          |
+| PyMuPDF           | PDF processing            |
+| Pillow            | Image processing          |
+| OpenAI Python SDK | API communication         |
+| OpenRouter API    | Vision AI and LLM access  |
+| JSON              | Input and output storage  |
+| python-dotenv     | Environment configuration |
 
-- PDF-to-image conversion.
-- AI-based handwriting extraction.
-- Question-wise answer organization.
-- Combining answers across multiple pages.
-- Semantic answer evaluation.
-- Automated marks allocation.
-- Evaluation explanations.
-- Confidence-level generation.
-- Human review flagging for low-confidence results.
-- JSON-based evaluation output.
+**AI Model:** `openrouter/free` through OpenRouter. The actual model may vary depending on availability.
 
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| PyMuPDF | PDF processing and page-to-image conversion |
-| Groq API | Access to hosted AI models |
-| Qwen3.8-27B | AI model used for handwriting extraction, organization and evaluation |
-| Groq Python SDK | API integration |
-| python-dotenv | Environment variable management |
-| JSON | Input and output data storage |
-
-## AI Model
-
-**Model:** `qwen/qwen3.8-27b`
-
-The model is accessed through the Groq API.
-
-It performs three major tasks:
-
-1. **Handwriting Extraction:** Reads handwritten responses from page images and identifies unclear text.
-2. **Answer Organization:** Organizes extracted text question-wise and combines answers continuing across pages.
-3. **Answer Evaluation:** Compares student answers with reference answers and generates marks, explanations and confidence levels.
-
-## System Architecture
+## 3. Project Structure
 
 ```text
-        PDF Answer Sheet
-                |
-                v
-        PDF Processing
-             PyMuPDF
-                |
-                v
-          Page Images
-                |
-                v
-      Handwriting Extraction
-          Qwen via Groq
-                |
-                v
-         Extracted Text
-                |
-                v
-        Answer Organizer
-          Qwen via Groq
-                |
-                v
-      Question-wise Answers
-                |
-                v
-           Answer Key
-                |
-                v
-        Answer Evaluator
-          Qwen via Groq
-                |
-                v
-        Marks + Explanation
-                |
-                v
-        Confidence Check
-                |
-                v
-         Human Review Flag
-                |
-                v
-           JSON Output
+Answer Sheet Evaluation/
+│
+├── app/                         # Main application source code
+│   ├── main.py                  # Runs the complete evaluation pipeline
+│   └── modules/                 # Individual processing and evaluation modules
+│       ├── pdf_processor.py     # Converts PDF pages into images
+│       ├── handwriting.py       # Extracts handwritten text using Vision AI
+│       ├── answer_organizer.py  # Organizes extracted answers question-wise
+│       └── answer_evaluator.py  # Evaluates answers and assigns marks
+│
+├── tests/                       # Test files for individual modules
+│   ├── test_pdf.py              # Tests PDF processing
+│   ├── test_hand.py             # Tests handwriting extraction
+│   ├── test_organizer.py        # Tests answer organization
+│   └── test_evaluator.py        # Tests answer evaluation
+│
+├── uploads/                     # Input files and generated application outputs
+│   ├── Science.pdf              # Sample handwritten answer sheet
+│   ├── answer_key.json          # Reference answers and maximum marks
+│   ├── sample/                  # Images generated from PDF pages
+│   ├── extracted_pages.json     # Extracted handwritten text
+│   ├── organized_answers.json   # Question-wise organized answers
+│   └── evaluation_results.json  # Final marks and evaluation details
+│
+├── .env                         
+├── .gitignore                   
+├── requirements.txt             
+└── README.md                    
 ```
 
-## Project Workflow
+## 4. Implementation Workflow
 
-### 1. PDF Processing
+The application follows a modular, sequential pipeline.
 
-**Library:** PyMuPDF
+### Step 1: PDF Processing
 
-The input PDF answer sheet is converted into individual page images.
+**File:** `pdf_processor.py`
 
-These images are passed to the handwriting recognition module.
+- Loads the student's answer sheet.
+- Extracts the total number of pages.
+- Converts PDF pages into images.
+- Stores generated images in `uploads/sample/`.
 
-### 2. Handwriting Extraction
+### Step 2: Handwriting Recognition
 
-**Technology:** Groq API + Qwen3.8-27B
+**File:** `handwriting.py`
 
-The AI vision model extracts handwritten text from page images.
+- Sends page images to a Vision AI model through OpenRouter.
+- Extracts handwritten text and question content.
+- Identifies unclear regions and crossed-out text where possible.
+- Handles long responses using image splitting.
+- Saves extracted content in `extracted_pages.json`.
 
-The extraction prompt instructs the model to:
-- Extract readable handwritten text.
-- Identify question numbers.
-- Preserve paragraphs and mathematical expressions.
-- Mark unclear words as `[ILLEGIBLE]`.
-- Identify crossed-out text.
+### Step 3: Answer Organization
 
-### 3. Answer Organization
+**File:** `answer_organizer.py`
 
-**Technology:** Groq API + Qwen3.8-27B
+- Uses predefined topic keywords to identify relevant content.
+- Groups extracted answers according to configured question-topic mappings.
+- Generates question-wise organized answers.
 
-Extracted text from different pages is passed to the answer organizer.
+### Step 4: Answer Evaluation
 
-It:
-- Identifies question numbers.
-- Groups text belonging to the same question.
-- Combines answers continuing across pages.
-- Preserves the original meaning of responses.
+**File:** `answer_evaluator.py`
 
-The organized answers are returned in JSON format.
+- Compares student answers with reference answers.
+- Uses semantic understanding rather than exact text matching.
+- Evaluates correctness, relevance, and completeness.
+- Generates marks, evaluation reasons, and confidence information.
 
-### 4. Semantic Answer Evaluation
+### Step 5: Confidence and Human Review
 
-**Technology:** Groq API + Qwen3.8-27B
+**File:** `main.py`
 
-Each student answer is compared with its corresponding reference answer.
+- Assigns confidence levels: High, Medium, or Low.
+- Flags blank and low-confidence answers for human review.
+- Marks other evaluated answers as automatically evaluated.
 
-The evaluator considers:
-- Meaning and correctness.
-- Important concepts.
-- Partially correct information.
-- Maximum marks assigned to the question.
+### Step 6: Result Generation
 
-The evaluation generates:
-- Marks awarded.
-- Maximum marks.
-- Evaluation reason.
-- Confidence level.
-- Confidence explanation.
+- Saves final evaluation results in JSON format.
+- Displays evaluation information in the terminal.
 
-### 5. Confidence Assessment
+## 5. Sample Input Files
 
-The system checks the confidence level returned by the evaluator.
+The project includes sample assessment inputs inside `uploads/`.
 
-| Confidence | System Action |
-|---|---|
-| High | Automatically Evaluated |
-| Medium | Automatically Evaluated |
-| Low | Needs Human Review |
+| File              | Description                             |
+| ----------------- | --------------------------------------- |
+| `Science.pdf`     | Sample handwritten student answer sheet |
+| `answer_key.json` | Reference answers and maximum marks     |
 
-Low-confidence answers are flagged for manual verification.
+These files demonstrate the complete evaluation pipeline.
 
-### 6. Result Generation
+## 6. Generated Outputs
 
-Final evaluation results are stored in:
+| File                              | Description                     |
+| --------------------------------- | ------------------------------- |
+| `uploads/sample/`                 | Images converted from PDF pages |
+| `uploads/extracted_pages.json`    | Handwriting recognition results |
+| `uploads/organized_answers.json`  | Question-wise organized answers |
+| `uploads/evaluation_results.json` | Final evaluation results        |
 
-`uploads/evaluation_results.json`
+### Final Output Format
 
-Each result contains:
+Each question's evaluation contains:
 
-- Question number
-- Student answer
-- Marks awarded
-- Maximum marks
-- Evaluation reason
-- Confidence level
-- Confidence reason
-- Review status
-
-## Project Structure
-
-```text
-Answer_Evaluation_Sheet/
-│
-├── app/
-│   ├── main.py
-│   │
-│   └── modules/
-│       ├── pdf_processor.py
-│       ├── handwriting.py
-│       ├── answer_organizer.py
-│       └── answer_evaluator.py
-│
-├── tests/
-│   ├── test_pdf.py
-│   ├── test_hand.py
-│   ├── test_organizer.py
-│   └── test_evaluator.py
-│
-├── uploads/
-│   ├── Science.pdf
-│   ├── answer_key.json
-│   ├── evaluation_results.json
-│   └── sample/
-│
-├── .env
-├── .gitignore
-├── requirements.txt
-└── README.md
+```json
+{
+    "question_number": "2",
+    "student_answer": "Extracted handwritten answer...",
+    "marks_awarded": 5,
+    "max_marks": 5,
+    "reason": "Explanation for awarded marks.",
+    "confidence": "High",
+    "confidence_reason": "Explanation of confidence.",
+    "review_status": "Automatically Evaluated"
+}
 ```
 
-## Installation and Setup
+### Sample Evaluation Results
+
+The application was executed using the included Science answer sheet.
+
+| Question  | Topic                |     Marks |
+| --------- | -------------------- | --------: |
+| Q1        | Nutrition in Amoeba  |       0/5 |
+| Q2        | Photosynthesis       |       5/5 |
+| Q3        | Respiration          |       3/5 |
+| Q4        | Blood                |       5/5 |
+| Q5        | Four-Chambered Heart |       4/5 |
+| **Total** |                      | **17/25** |
+
+Q1 was not found in the uploaded answer sheet and was flagged for human review.
+
+**Complete results:** `uploads/evaluation_results.json`
+
+The JSON file contains the complete extracted answers, marks, explanations, and review status.
+
+## 7. Installation and Execution
 
 ### Prerequisites
 
-- Python 3.10+
-- Groq API key
-- Internet connection
+- Python 3.10 or compatible version.
+- Git.
+- Internet connection.
+- OpenRouter API key.
 
-### 1. Clone the Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/priyanshi11169/Answer_Evaluation_Sheet.git
@@ -226,76 +190,50 @@ git clone https://github.com/priyanshi11169/Answer_Evaluation_Sheet.git
 cd Answer_Evaluation_Sheet
 ```
 
-### 2. Create a Virtual Environment
+### Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate on Windows:
+Activate it on Windows:
 
-```bash
+```powershell
 venv\Scripts\activate
 ```
 
-### 3. Install Dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
+### Configure API Key
 
 Create a `.env` file in the project root:
 
 ```env
-GROQ_API_KEY=your_groq_api_key
+OPENROUTER_API_KEY=your_openrouter_api_key
 ```
 
-Do not upload your API key to GitHub.
+Use your own OpenRouter API key.
 
-### 5. Prepare Input Files
-
-Place your PDF answer sheet inside the `uploads` directory.
-
-Create `answer_key.json` containing reference answers and maximum marks.
-
-Example:
-
-```json
-{
-    "1": {
-        "reference_answer": "Photosynthesis is the process by which green plants use sunlight to prepare food.",
-        "max_marks": 5
-    },
-    "2": {
-        "reference_answer": "Iron oxide reacts with carbon monoxide to produce iron and carbon dioxide.",
-        "max_marks": 2
-    }
-}
-```
-
-### 6. Run the Application
-
-From the project root:
+### Run the Application
 
 ```bash
 python -m app.main
 ```
 
-### 7. View Evaluation Results
+The application reads:
 
-After successful execution, results are saved to:
+- `uploads/Science.pdf`
+- `uploads/answer_key.json`
 
-```text
-uploads/evaluation_results.json
-```
+It processes the inputs and saves generated outputs inside `uploads/`.
 
-## Testing
+## 8. Testing
 
-The project contains individual tests for its main modules.
-
-Run them using:
+Individual modules can be tested using:
 
 ```bash
 python -m tests.test_pdf
@@ -304,29 +242,145 @@ python -m tests.test_organizer
 python -m tests.test_evaluator
 ```
 
-## Current Limitations
+Check Python compilation:
 
-- Handwriting recognition depends on image quality and handwriting clarity.
-- Complex diagrams and mathematical expressions may require manual verification.
-- AI-generated marks may differ from human examiner judgments.
-- Low-confidence answers require human review.
-- Evaluation quality depends on the reference answer key.
+```bash
+python -m compileall app tests
+```
 
-## Future Improvements
+AI-dependent tests require a valid API key and internet connection.
 
-- Improve recognition of difficult handwriting.
-- Improve diagram and mathematical expression handling.
-- Test evaluation reliability on larger datasets.
-- Improve confidence estimation and human-review mechanisms.
+## 9.  Actual Application Output
 
-## Author
+The following is an example of the actual evaluation output generated by running the project using the included Science answer sheet and reference answer key.
 
-**Priyanshi Tiwari**
+### Terminal Output / Evaluation Results
 
-B.Tech – Artificial Intelligence and Machine Learning
+The application generates a structured JSON result for every question.
 
-GitHub: [priyanshi11169](https://github.com/priyanshi11169)
+Each result contains:
 
-## License
+- Question number
+- Extracted student answer
+- Marks awarded
+- Maximum marks
+- Evaluation explanation
+- Confidence level
+- Confidence explanation
+- Review status
 
-Developed as an AI/ML engineering project.
+### Sample Output
+
+```json
+[
+    {
+        "question_number": "1",
+        "student_answer": "",
+        "marks_awarded": 0,
+        "max_marks": 5,
+        "reason": "No student answer was provided.",
+        "confidence": "Low",
+        "confidence_reason": "No student answer was found in the uploaded answer sheet.",
+        "review_status": "Needs Human Review"
+    },
+    {
+        "question_number": "2",
+        "student_answer": "The process by which green plants make their own food using sunlight...",
+        "marks_awarded": 5,
+        "max_marks": 5,
+        "reason": "The student correctly defines photosynthesis, identifies the chloroplast and leaf, provides the balanced equation, and explains the source of released oxygen.",
+        "confidence": "High",
+        "confidence_reason": "The answer is clear, complete, and matches the reference answer in all essential aspects.",
+        "review_status": "Automatically Evaluated"
+    },
+    {
+        "question_number": "3",
+        "student_answer": "The process of breaking down food to release energy in the form of ATP is called respiration...",
+        "marks_awarded": 3,
+        "max_marks": 5,
+        "reason": "The student correctly defines respiration and distinguishes it from breathing. However, the balanced chemical equation is missing.",
+        "confidence": "High",
+        "confidence_reason": "The provided answer is legible and the omission of the equation is clear.",
+        "review_status": "Automatically Evaluated"
+    },
+    {
+        "question_number": "4",
+        "student_answer": "Blood is a red coloured body fluid (connective tissue)...",
+        "marks_awarded": 5,
+        "max_marks": 5,
+        "reason": "The student accurately describes blood and explains the functions of plasma, RBCs, WBCs, and platelets.",
+        "confidence": "High",
+        "confidence_reason": "The answer is comprehensive and matches the reference answer.",
+        "review_status": "Automatically Evaluated"
+    },
+    {
+        "question_number": "5",
+        "student_answer": "The student explains the advantages of a four-chambered heart, double circulation, and differences between atria and ventricles...",
+        "marks_awarded": 4,
+        "max_marks": 5,
+        "reason": "The student explains the advantages of a four-chambered heart but does not explicitly identify all four chambers or describe the complete blood flow pathway.",
+        "confidence": "High",
+        "confidence_reason": "The answer is clear and detailed, but some specific information is missing.",
+        "review_status": "Automatically Evaluated"
+    }
+]
+```
+
+*Note: Student answer text and explanations above are shortened for documentation readability. The actual `uploads/evaluation_results.json` contains the complete extracted answers and evaluation explanations.*
+
+### Final Marks Summary
+
+| Question | Marks Obtained | Maximum Marks | Review Status |
+|---|---:|---:|---|
+| Q1 | 0 | 5 | Needs Human Review |
+| Q2 | 5 | 5 | Automatically Evaluated |
+| Q3 | 3 | 5 | Automatically Evaluated |
+| Q4 | 5 | 5 | Automatically Evaluated |
+| Q5 | 4 | 5 | Automatically Evaluated |
+| **Total** | **17** | **25** | |
+
+### Where to Find the Actual Output
+
+After running the application, the generated results can be found here:
+
+```text
+uploads/
+│
+├── Science.pdf
+├── answer_key.json
+├── sample/
+│   ├── page_1.png
+│   ├── page_2.png
+│   └── ...
+│
+├── extracted_pages.json
+├── organized_answers.json
+└── evaluation_results.json
+```
+
+The `evaluation_results.json` file contains the complete question-wise evaluation, including extracted answers, marks, explanations, confidence levels, and human review status.
+
+The included JSON file also serves as a sample of the application's previously generated results.
+
+## 10 Current Limitations
+
+- AI-generated marks and explanations may vary between executions.
+- Free AI model availability and API usage limits may affect execution.
+- Human verification is recommended for unclear and low-confidence answers.
+
+## 11. Future Enhancements
+
+- Automatic question detection and answer mapping.
+- Support for multiple subjects and examination formats.
+- Improved handwriting and layout recognition.
+
+## 12. Conclusion
+
+This project demonstrates an end-to-end AI-based approach to handwritten answer sheet evaluation by integrating PDF processing, Vision AI, semantic understanding, and structured result generation.
+
+---
+
+**Project:** AI-Based Answer Sheet Evaluation System
+**Language:** Python
+**AI Integration:** OpenRouter API
+
